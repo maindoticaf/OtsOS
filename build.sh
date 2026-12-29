@@ -198,13 +198,21 @@ iso() {
     msg "iso: $isofile ($(du -h "$root/$isofile" | cut -f1))"
 }
 
+runinner() {
+    if [ "$(id -u)" = 0 ]; then
+        "$0" --inner
+    else
+        unshare -r -m -u "$0" --inner
+    fi
+}
+
 case "${1:-all}" in
     --inner)   inner ;;
     fetch)     fetch ;;
-    rootfs)    fetch; unshare -r -m -u "$0" --inner ;;
+    rootfs)    fetch; runinner ;;
     initramfs) initramfs ;;
     iso)       iso ;;
-    all)       fetch; unshare -r -m -u "$0" --inner; initramfs; iso ;;
+    all)       fetch; runinner; initramfs; iso ;;
     clean)     msg "clean"; rm -rf "$build" "$root/$isofile" ;;
     *)         die "unknown target: $1" ;;
 esac
