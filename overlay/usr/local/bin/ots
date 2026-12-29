@@ -207,6 +207,10 @@ cmdapply() {
     v=$(cfg packages remove)
     [ -n "$v" ] && run "remove packages: $v" apk del $v
 
+    if istrue "$(cfg apps israelgram)"; then
+        run "install IsraelGram" ots-get israelgram
+    fi
+
     if [ "$dry" != 1 ]; then
         mkdir -p "$state"
         cp "$conf" "$applied"
@@ -394,6 +398,7 @@ usage: ots <command>
         [--yes] [--uefi] [--user NAME] [--password PW]
         [--desktop yes|no] [--autostart yes|no]
         [--hostname H] [--timezone TZ]
+  get israelgram      download and install IsraelGram
   version             print version
   help                this help
 
@@ -410,6 +415,7 @@ case "$cmd" in
     edit)             cmdedit ;;
     info)             cmdinfo ;;
     install)          cmdinstall "$@" ;;
+    get)              ots-get "$@" ;;
     version|--version|-v) say "OtsOS $version" ;;
     help|--help|-h)   cmdhelp ;;
     *)                cmdhelp; exit 1 ;;

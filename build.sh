@@ -26,7 +26,7 @@ copysources() {
     rm -rf "$dest"
     mkdir -p "$dest"
     for f in build.sh README.md LICENSE THIRD_PARTY.md FILES.md .gitignore \
-             overlay initramfs iso src; do
+             docs overlay initramfs iso src; do
         [ -e "$root/$f" ] && cp -a "$root/$f" "$dest/"
     done
 }
@@ -72,6 +72,7 @@ inner() {
     chmod +x "$rootfs/usr/local/bin/ots" \
              "$rootfs/usr/local/bin/ots-graphical" \
              "$rootfs/usr/local/bin/activatelinux" \
+             "$rootfs/usr/local/sbin/ots-get" \
              "$rootfs/usr/local/sbin/ots-installer" \
              "$rootfs/etc/skel/.xinitrc" \
              "$rootfs/root/.xinitrc"

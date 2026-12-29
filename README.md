@@ -27,6 +27,7 @@ Commands:
     ots diff                show changes since the last apply
     ots edit                edit the config
     ots info                show system info
+    ots get israelgram      download and install IsraelGram
     ots install ...         install to disk
 
 ## Build
@@ -58,6 +59,17 @@ The live system will keep changes after reboot.
 If you need Wi-Fi or video firmware use:
 
     apk add linux-firmware
+
+## IsraelGram
+
+Install from inside the system:
+
+```
+doas ots get israelgram
+```
+
+Or set `israelgram = true` under `[apps]` in `/etc/ots/system.conf` and run `ots apply`.
+See [docs/ISRAELGRAM.md](docs/ISRAELGRAM.md). No personal data is bundled.
 
 ## License
 

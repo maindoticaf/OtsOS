@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=IsraelGram
+Comment=IsraelGram Desktop messenger
+Exec=israelgram
+Icon=israelgram
+Terminal=false
+Categories=Network;InstantMessaging;

@@ -1,0 +1,67 @@
+#!/bin/sh
+# Fetch and install a desktop application from a public release.
+set -e
+
+conf=${OTS_APPS_CONF:-/etc/ots/apps.conf}
+app=${1:-}
+
+die() { printf '  [!!] %s\n' "$*" >&2; exit 1; }
+ok() { printf '  [ok] %s\n' "$*"; }
+
+[ "$app" = "israelgram" ] || die "usage: ots get israelgram"
+[ "$(id -u)" = 0 ] || die "this needs root (try: doas ots get $app)"
+[ -f "$conf" ] || die "config not found: $conf"
+
+val() {
+    awk -F= -v k="$1" '
+        /^[ \t]*#/ { next }
+        {
+            key=$1; sub(/^[ \t]+|[ \t]+$/, "", key)
+            v=$2; sub(/^[ \t]+|[ \t]+$/, "", v)
+            if (key == k) { print v; exit }
+        }' "$conf"
+}
+
+url=$(val israelgram_url)
+sha=$(val israelgram_sha256)
+[ -n "$url" ] || die "israelgram_url is not set in $conf"
+
+command -v curl >/dev/null 2>&1 || apk add --no-progress curl
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT INT TERM
+curl -fL --retry 3 -o "$tmp/download" "$url" || die "download failed: $url"
+
+if [ -n "$sha" ]; then
+    actual=$(sha256sum "$tmp/download" | awk '{print $1}')
+    [ "$actual" = "$sha" ] || die "checksum mismatch"
+fi
+
+mkdir -p /opt/israelgram /usr/local/bin
+case "$url" in
+    *.AppImage)
+        mv "$tmp/download" /opt/israelgram/IsraelGram.AppImage
+        chmod +x /opt/israelgram/IsraelGram.AppImage
+        cat > /usr/local/bin/israelgram <<'EOF'
+#!/bin/sh
+exec /opt/israelgram/IsraelGram.AppImage "$@"
+EOF
+        ;;
+    *)
+        tar -xf "$tmp/download" -C /opt/israelgram || die "extract failed"
+        bin=""
+        for candidate in /opt/israelgram/IsraelGram /opt/israelgram/israelgram \
+                         /opt/israelgram/bin/IsraelGram /opt/israelgram/bin/israelgram; do
+            [ -x "$candidate" ] && bin=$candidate && break
+        done
+        [ -n "$bin" ] || die "IsraelGram executable not found in archive"
+        cat > /usr/local/bin/israelgram <<EOF
+#!/bin/sh
+exec '$bin' "\$@"
+EOF
+        ;;
+esac
+chmod +x /usr/local/bin/israelgram
+[ -f /usr/share/applications/israelgram.desktop ] || \
+    cp /usr/share/otsos/apps/israelgram.desktop /usr/share/applications/israelgram.desktop 2>/dev/null || true
+ok "IsraelGram installed. Run: israelgram"
