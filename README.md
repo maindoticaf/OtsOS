@@ -50,7 +50,7 @@ The live system will keep changes after reboot.
 
 1. Write the ISO to a USB drive:
 ```
-  dd if=OtsOS-0.1-x86_64.iso of=/dev/sdX bs=4M status=progress
+  dd if=OtsOS-0.2-x86_64.iso of=/dev/sdX bs=4M status=progress
 ```
 2. Boot from the USB drive
 3. Login as root

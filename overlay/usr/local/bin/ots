@@ -5,7 +5,7 @@ applied=$state/applied.conf
 md5file=$state/applied.md5
 dry=0
 failed=0
-version="0.1"
+version="0.2"
 
 if [ -t 1 ] && [ "$TERM" != dumb ]; then
     teal='\033[38;2;0;214;190m'
@@ -364,7 +364,7 @@ EOF
 set default=0
 set timeout=5
 
-menuentry "OtsOS 0.1" {
+menuentry "OtsOS 0.2" {
     linux /boot/vmlinuz-lts root=UUID=$ruuid rw quiet
     initrd /boot/initramfs-lts
 }

@@ -9,7 +9,7 @@ alpinever=3.25
 mirror=https://dl-cdn.alpinelinux.org/alpine
 miniroot=$build/alpine-minirootfs.tar.gz
 miniurl=$mirror/v$alpinever/releases/x86_64/alpine-minirootfs-3.25.0-x86_64.tar.gz
-isofile=OtsOS-0.1-x86_64.iso
+isofile=OtsOS-0.2-x86_64.iso
 
 packages="alpine-base linux-lts mkinitfs grub grub-bios grub-efi efibootmgr \
 util-linux e2fsprogs dosfstools parted doas dhcpcd iwd tzdata \
@@ -139,7 +139,8 @@ initramfs() {
 
     want="squashfs overlay isofs sr_mod cdrom ata_piix ata_generic libata ahci \
 ext4 jbd2 mbcache usb-storage uas xhci_hcd ehci_pci \
-ohci_pci uhci_hcd sd_mod scsi_mod loop nvme"
+ohci_pci uhci_hcd sd_mod scsi_mod loop nvme \
+virtio_blk virtio_pci virtio_scsi virtio_net"
     order=$(awk -v want="$want" '
         BEGIN { n = split(want, w, " ") }
         {
@@ -190,7 +191,7 @@ iso() {
     cp "$build/initramfs-lts" "$isodir/boot/"
     cp "$build/rootfs.squashfs" "$isodir/ots/"
     cp "$root/iso/boot/grub/grub.cfg" "$isodir/boot/grub/"
-    printf 'OtsOS 0.1\n' > "$isodir/ots/version"
+    printf 'OtsOS 0.2\n' > "$isodir/ots/version"
     copysources "$isodir/source"
 
     grub-mkrescue -o "$root/$isofile" "$isodir" \

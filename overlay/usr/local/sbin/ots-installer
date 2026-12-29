@@ -70,7 +70,7 @@ header() {
     clearscreen
     blank
     center "$bold$teal" "O t s O S"
-    center "$grey" "0.1  -  installer"
+    center "$grey" "0.2  -  installer"
     blank
     [ "$1" != "-" ] && center "$teal" "[ $1 ]"
     center "$white$bold" "$2"
