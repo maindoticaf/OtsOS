@@ -4,8 +4,11 @@ export PATH=/sbin:/bin:/usr/sbin:/usr/bin
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys
 mkdir -p /dev /run /newroot /media /lower /upper
+mknod /dev/console c 5 1 2>/dev/null
+mknod /dev/null c 1 3 2>/dev/null
 
-say() { echo "ots-init: $*"; echo "ots-init: $*" >/dev/kmsg 2>/dev/null; }
+say() { echo "ots-init: $*" >/dev/console; echo "ots-init: $*" >/dev/kmsg 2>/dev/null; }
+say "starting"
 
 kver=$(uname -r)
 if [ -f /modules.list ]; then

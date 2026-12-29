@@ -140,7 +140,8 @@ initramfs() {
     want="squashfs overlay isofs sr_mod cdrom ata_piix ata_generic libata ahci \
 ext4 jbd2 mbcache usb-storage uas xhci_hcd ehci_pci \
 ohci_pci uhci_hcd sd_mod scsi_mod loop nvme \
-virtio_blk virtio_pci virtio_scsi virtio_net devtmpfs"
+virtio_blk virtio_pci virtio_scsi virtio_net devtmpfs \
+zstd zstd_decompress"
     order=$(awk -v want="$want" '
         BEGIN { n = split(want, w, " ") }
         {
