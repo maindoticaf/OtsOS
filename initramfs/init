@@ -3,8 +3,7 @@ export PATH=/sbin:/bin:/usr/sbin:/usr/bin
 
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys
-mount -t devtmpfs devtmpfs /dev 2>/dev/null || mdev -s
-mkdir -p /run /newroot /media /lower /upper
+mkdir -p /dev /run /newroot /media /lower /upper
 
 say() { echo "ots-init: $*"; echo "ots-init: $*" >/dev/kmsg 2>/dev/null; }
 
@@ -12,6 +11,8 @@ kver=$(uname -r)
 if [ -f /modules.list ]; then
     while read -r m; do insmod "/lib/modules/$kver/$m" 2>/dev/null; done < /modules.list
 fi
+mount -t devtmpfs devtmpfs /dev 2>/dev/null || mdev -s
+mdev -s 2>/dev/null
 
 media=""
 findmedia() {
@@ -58,7 +59,7 @@ if [ -n "$persist" ]; then
     mkdir -p /upper/upper /upper/work
     say "persistent overlay on $persist"
 else
-    mount -t tmpfs -o size=75% tmpfs /upper
+    mount -t tmpfs -o size=50% tmpfs /upper
     mkdir -p /upper/upper /upper/work
     say "live overlay"
 fi

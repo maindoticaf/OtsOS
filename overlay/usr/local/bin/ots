@@ -207,10 +207,6 @@ cmdapply() {
     v=$(cfg packages remove)
     [ -n "$v" ] && run "remove packages: $v" apk del $v
 
-    if istrue "$(cfg apps israelgram)"; then
-        run "install IsraelGram" ots-get israelgram
-    fi
-
     if [ "$dry" != 1 ]; then
         mkdir -p "$state"
         cp "$conf" "$applied"

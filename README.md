@@ -4,7 +4,7 @@ Lightweight Linux distro based on Alpine Linux (musl)
 For old PCs.
 
 - ISO about 300 MB
-- Needs 256 MB RAM
+- Needs 512 MB RAM (1 GB+ for IsraelGram)
 - Kernel linux-lts, OpenRC, busybox, musl
 - Desktop: Xorg + JWM + xterm
 
@@ -62,14 +62,12 @@ If you need Wi-Fi or video firmware use:
 
 ## IsraelGram
 
-Install from inside the system:
-
 ```
-doas ots get israelgram
+ots get israelgram
 ```
 
-Or set `israelgram = true` under `[apps]` in `/etc/ots/system.conf` and run `ots apply`.
-See [docs/ISRAELGRAM.md](docs/ISRAELGRAM.md). No personal data is bundled.
+Downloads a Linux x86_64 build from the URL in `/etc/ots/apps.conf`.
+Needs a musl-compatible Qt build and 1 GB+ RAM.
 
 ## License
 
