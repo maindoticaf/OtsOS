@@ -1,30 +1,24 @@
-name: Build OtsOS ISO
+name: ISO
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
 
-permissions:
-  contents: write
-
 jobs:
   iso:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - name: Install build tools
+      - name: Tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y curl xorriso grub-common grub-pc-bin grub-efi-amd64-bin mtools squashfs-tools cpio gzip bc
-      - name: Build ISO
-        run: |
-          sudo ./build.sh all
-          ls -lh OtsOS-*.iso
-          sha256sum OtsOS-*.iso > OtsOS-iso.sha256
+          sudo apt-get install -y --no-install-recommends \
+            curl xorriso mtools squashfs-tools \
+            grub-common grub-pc-bin grub-efi-amd64-bin cpio gzip
+      - name: Build
+        run: sudo ./build.sh all
       - uses: actions/upload-artifact@v4
         with:
           name: OtsOS-ISO
-          path: |
-            OtsOS-*.iso
-            OtsOS-iso.sha256
+          path: OtsOS-*.iso
